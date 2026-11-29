@@ -1,4 +1,4 @@
-interface mem_if (
+ interface mem_if (
     input bit clk,
     input bit rst_n
 );
@@ -33,7 +33,7 @@ interface mem_if (
 
   // ------------------------------------------------------------------
   // Clocking Block for Monitor
-  // Passively samples all signals at #1step before posedge clk
+  // Passively samples all signals at #1step before posedge clk to avoid race conditions
   // ------------------------------------------------------------------
 
     clocking mon_cb @(posedge clk);
