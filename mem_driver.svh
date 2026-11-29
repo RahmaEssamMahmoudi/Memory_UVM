@@ -3,17 +3,17 @@
 //------------------------------------------------------
 class mem_driver extends uvm_driver #(mem_seq_item);
 
-  // [1] Registration
-  `uvm_component_param_utils(mem_driver)
+  //  Registration
+  `uvm_component_utils(mem_driver)
 
   virtual mem_if vif;
 
-  // [3] Constructor
+  //  Constructor
   function new(string name = "mem_driver", uvm_component parent = null);
     super.new(name, parent);
   endfunction : new
 
-  // [4] Build Phase: Get Virtual Interface from Config DB
+  //  Build Phase: Get Virtual Interface from Config DB
   virtual function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     if (!uvm_config_db#(virtual mem_if)::get(this, "", "MEM_VIF", vif)) begin
@@ -21,7 +21,7 @@ class mem_driver extends uvm_driver #(mem_seq_item);
     end
   endfunction : build_phase
 
-  // [5] Run Phase: Receive items and drive signals to DUT
+  //  Run Phase: Receive items and drive signals to DUT
   virtual task run_phase(uvm_phase phase);
     super.run_phase(phase);
 
