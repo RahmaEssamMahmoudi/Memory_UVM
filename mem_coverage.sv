@@ -1,58 +1,36 @@
-
-import uvm_pkg::*;
-import mem_pkg::*;
-`include "uvm_macros.svh"
-
-//------------------------------------------------------
-// Coverage Collector
-//------------------------------------------------------
 class mem_coverage extends uvm_subscriber #(mem_seq_item);
-
   `uvm_component_utils(mem_coverage)
+  mem_seq_item t_cov;
 
-  // Variables used for coverage sampling
-  mem_op_e                  sampled_op;
-  logic [ADDR_WIDTH-1:0]    sampled_address;
-
-  // Covergroup
   covergroup mem_cg;
-
-    // Cover the different memory operations
-    cp_operation: coverpoint sampled_op {
-      bins write_op = {MEM_WRITE};
-      bins read_op  = {MEM_READ};
-      bins idle_op  = {MEM_IDLE};
+    cp_op   : coverpoint t_cov.op { bins wr = {MEM_WRITE}; bins rd = {MEM_READ}; bins rw = {MEM_RW};bins idle_op  = {MEM_IDLE}; }
+    cp_addr : coverpoint t_cov.address {
+      bins first = {0};
+      bins low   = {[1:15]};
+      bins mid   = {[16:47]};
+      bins high  = {[48:62]};
+      bins last  = {63};
     }
-
-    // Cover the memory address range
-    cp_address: coverpoint sampled_address {
-      bins low_addr  = {[0:15]};
-      bins high_addr = {[16:63]};
+    cp_op_trans : coverpoint t_cov.op {
+      bins wr_wr = (MEM_WRITE => MEM_WRITE);
+      bins wr_rd = (MEM_WRITE => MEM_READ);
+      bins rd_wr = (MEM_READ  => MEM_WRITE);
+      bins rd_rd = (MEM_READ  => MEM_READ);
+      bins idle_wr = (MEM_IDLE => MEM_WRITE);
+      bins idle_rd = (MEM_IDLE => MEM_READ);
+      bins wr_idle = (MEM_WRITE => MEM_IDLE);
+      bins rd_idle = (MEM_READ  => MEM_IDLE);
     }
-
-    // Check combinations between operation and address
-    operation_address_cross: cross cp_operation, cp_address;
-
+    op_x_addr : cross cp_op, cp_addr;
   endgroup
 
-  // Constructor
-  function new(string name = "mem_coverage",
-               uvm_component parent = null);
-
+  function new(string name, uvm_component parent);
     super.new(name, parent);
-
     mem_cg = new();
-
   endfunction
 
-  // Receive transactions and sample coverage
   function void write(mem_seq_item t);
-
-    sampled_op      = t.op;
-    sampled_address = t.address;
-
+    t_cov = t;
     mem_cg.sample();
-
   endfunction
-
-endclass : mem_coverage
+endclass
