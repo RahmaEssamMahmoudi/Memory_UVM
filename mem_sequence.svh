@@ -8,15 +8,15 @@ class mem_sequence extends uvm_sequence #(mem_seq_item);
   parameter MEM_DEPTH = 64;
 
 
-  // [1] Registration
-  `uvm_object_param_utils(mem_sequence)
+  //  Registration
+  `uvm_object_utils(mem_sequence)
 
-  // [2] Constructor
+  //  Constructor
   function new(string name = "mem_sequence");
     super.new(name);
   endfunction : new
 
-  // [3] Body Task with Exhaustive Fill & Verify Passes
+  //  Body Task with Exhaustive Fill & Verify Passes
   virtual task body();
 
     // ----------------------------------------------------
