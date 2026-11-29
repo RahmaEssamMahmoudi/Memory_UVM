@@ -3,8 +3,8 @@
 //------------------------------------------------------
 class mem_scoreboard extends uvm_scoreboard;
 
-  // [1] Registration
-  `uvm_component_param_utils(mem_scoreboard)
+  //  Registration
+  `uvm_component_utils(mem_scoreboard)
 
   //  Analysis Implementation Port to receive items from Monitor
   uvm_analysis_imp #(mem_seq_item, mem_scoreboard) item_export;
