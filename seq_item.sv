@@ -1,11 +1,9 @@
 class mem_seq_item extends uvm_sequence_item;
 
-  //  Randomized Input Fields (Must be declared BEFORE macros)
+ 
   rand mem_op_e                  op;
   rand logic    [ADDR_WIDTH-1:0] address;
   rand logic    [DATA_WIDTH-1:0] data_in;
-
-  //  Non-Randomized Output Fields
   logic         [DATA_WIDTH-1:0] data_out;
   logic                          valid_out;
 
