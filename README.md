@@ -29,7 +29,7 @@ The verification environment is developed using UVM and consists of:
 - Sequencer : Controls transaction flow.
 - Driver : Drives transactions to the DUT.
 - Monitor : Observes DUT signals and collects transactions.
-- Agent : Groups the driver, sequencer, and monitor .
+- Agent : Groups the driver, sequencer, and monitor ,
   through analysis export in agent  connect between monitor and coverage , monitor and scoreboard
  (to avoid using dot operators too much ;as Tight Coupling: Components become dependent on specific hierarchical structures.
                                          Reduced Flexibility: Changing the environment hierarchy may require changing multiple connections.
